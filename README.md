@@ -115,6 +115,9 @@ DATABASE_URL=postgresql+psycopg://user:password@localhost:5432/agent_rag
 OPENAI_API_KEY=your-openai-api-key
 CELERY_BROKER_URL=redis://localhost:6379/0
 OPENAI_CHAT_MODEL=gpt-5.6-luna
+POSTGRES_PASSWORD=replace-with-a-long-random-value
+# Optional: Celery jobs processed concurrently (default: 2)
+CELERY_WORKER_CONCURRENCY=2
 
 # Optional: derived from DATABASE_URL when omitted.
 # CELERY_RESULT_BACKEND=db+postgresql+psycopg://user:password@localhost:5432/agent_rag
@@ -162,6 +165,42 @@ redis-server
 
 The API and worker load `.env` from the project root. Keep PostgreSQL, Redis,
 and the `.env` values available to both processes.
+
+### Run the full app with Docker Compose
+
+The root `Dockerfile` is shared by the API and Celery worker; Compose starts the
+worker with its own command. `frontend/Dockerfile` builds the Vite app and
+serves it with Nginx, which proxies `/api` requests to FastAPI. Compose also
+starts PostgreSQL with pgvector and Redis, with persistent data volumes.
+
+Set `POSTGRES_PASSWORD` in the root `.env` to a long random value containing
+URL-safe characters. Then build and start all services from the repository root:
+
+```bash
+docker compose up --build
+```
+
+Open the frontend at `http://localhost:5173`, the API at
+`http://localhost:8000`, and API docs at `http://localhost:8000/docs`. The API,
+worker, database, and Redis are available as separate Compose services. To stop
+them, press Ctrl+C and run:
+
+```bash
+docker compose down
+```
+
+Database contents persist in the Compose volume. To also remove persisted
+database and Redis data, run `docker compose down --volumes`; this permanently
+deletes that local data.
+
+### GitHub Actions CI/CD
+
+The workflow in `.github/workflows/ci-cd.yml` runs backend tests and frontend
+lint/build checks on pull requests to `main`. After those checks pass, pushes
+to `main` and version tags (`v*`) build the backend and frontend images and
+publish them to GitHub Container Registry (GHCR). The worker uses the same
+backend image as the API. This publishes images; deploying them to a hosting
+provider still requires configuring that provider to pull the GHCR images.
 
 ### Start the API
 
