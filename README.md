@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # EDGAR document ingestion
 
 The ingestion command retrieves recent SEC filings, parses and chunks them with
@@ -248,3 +249,7 @@ The default API base is `/api`. To use another API origin, copy
 `VITE_API_BASE_URL` to that base URL. A cross-origin deployment must allow the
 frontend origin in FastAPI CORS settings, or route both frontend and API through
 the same-origin reverse proxy.
+=======
+# edgar-agentic-rag
+A RAG research app for SEC EDGAR filings, with semantic search, cited Q&amp;A, and an asynchronous AI agent. Built with FastAPI, PostgreSQL/pgvector, Celery, Redis, and React.
+>>>>>>> edgar-agentic-rag/main
