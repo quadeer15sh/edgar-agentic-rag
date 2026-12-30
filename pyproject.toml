@@ -1,0 +1,35 @@
+[project]
+name = "agent-rag"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.45.8",
+    "celery[redis,sqlalchemy]>=5.4.0",
+    "deepagents>=0.7.57",
+    "docling>=2.159.2",
+    "fastapi>=0.169.0",
+    "httpx>=0.29.0",
+    "huggingface-hub>=2.8.0",
+    "langchain-core>=1.0.0",
+    "langchain-openai>=0.3.0",
+    "langchain-postgres>=0.0.19",
+    "python-dotenv>=1.2.5",
+    "redis>=8.2.1",
+    "sentence-transformers>=6.3.0",
+    "sqlalchemy>=2.1.10",
+    "tiktoken>=0.7.0",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+ingest-edgar = "agent_rag.ingestion.edgar.cli:main"
+semantic-search = "agent_rag.retrieval.semantic_search:main"
+diversified-semantic-search = "agent_rag.retrieval.diversified_search:main"
+qna-edgar = "agent_rag.qa.question_answer:main"
+edgar-rag-agent = "agent_rag.qa.rag_agent:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
