@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # EDGAR document ingestion
 
 The ingestion command retrieves recent SEC filings, parses and chunks them with
@@ -111,6 +110,7 @@ starting the API and worker.
 From the project root, create or update `.env`:
 
 ```dotenv
+SEC_USER_AGENT=YourOrganization contact@example.com
 DATABASE_URL=postgresql+psycopg://user:password@localhost:5432/agent_rag
 OPENAI_API_KEY=your-openai-api-key
 CELERY_BROKER_URL=redis://localhost:6379/0
@@ -118,6 +118,13 @@ OPENAI_CHAT_MODEL=gpt-5.6-luna
 
 # Optional: derived from DATABASE_URL when omitted.
 # CELERY_RESULT_BACKEND=db+postgresql+psycopg://user:password@localhost:5432/agent_rag
+
+# Optional: Backblaze B2 S3-compatible storage
+# B2_ENDPOINT=https://s3.<your-bucket-region>.backblazeb2.com
+# B2_KEY_ID=your-b2-key-id
+# B2_APPLICATION_KEY=your-b2-application-key
+# B2_REGION=your-bucket-region
+# B2_BUCKET=your-bucket-name
 ```
 
 The root `.env` is ignored by Git and should contain local secrets only. If it
@@ -127,6 +134,12 @@ file:
 ```bash
 git rm --cached -- .env
 ```
+
+The `B2_*` variables are only needed when using the `B2Storage` helper in
+`agent_rag.storage.backblaze`; the current API and EDGAR ingestion pipeline do
+not use Backblaze. Get the S3 endpoint and region from your bucket details in
+Backblaze, and create an application key with only the permissions your use
+needs (read/list, write, or delete).
 
 Use the connection URL for your PostgreSQL and Redis instances if they are not
 on `localhost`. URL-encode reserved characters in database credentials.
@@ -249,7 +262,3 @@ The default API base is `/api`. To use another API origin, copy
 `VITE_API_BASE_URL` to that base URL. A cross-origin deployment must allow the
 frontend origin in FastAPI CORS settings, or route both frontend and API through
 the same-origin reverse proxy.
-=======
-# edgar-agentic-rag
-A RAG research app for SEC EDGAR filings, with semantic search, cited Q&amp;A, and an asynchronous AI agent. Built with FastAPI, PostgreSQL/pgvector, Celery, Redis, and React.
->>>>>>> edgar-agentic-rag/main
