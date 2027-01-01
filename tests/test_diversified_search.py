@@ -4,6 +4,7 @@ from unittest.mock import patch
 from langchain_core.documents import Document
 
 from agent_rag.retrieval.diversified_search import diversified_semantic_search
+from agent_rag.retrieval.semantic_search import DEFAULT_COLLECTION
 
 
 class DiversifiedSemanticSearchTests(unittest.TestCase):
@@ -35,7 +36,7 @@ class DiversifiedSemanticSearchTests(unittest.TestCase):
             query="revenue",
             database_url=None,
             k=50,
-            collection_name="edgar_filings_openai",
+            collection_name=DEFAULT_COLLECTION,
             metadata_filter=metadata_filter,
         )
 
